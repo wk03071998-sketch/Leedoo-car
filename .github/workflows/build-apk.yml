@@ -25,7 +25,10 @@ jobs:
       - name: Prepare Android App
         run: |
           mkdir -p www
-          cp "parking-challenge-3d (2).html" www/index.html
+          HTML_FILE=$(find . -maxdepth 3 -type f -iname "*.html" ! -path "./www/*" | head -n 1)
+          test -n "$HTML_FILE"
+          echo "Found game: $HTML_FILE"
+          cp "$HTML_FILE" www/index.html
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init Carledoo com.wk03071998.carledoo --web-dir www
